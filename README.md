@@ -50,7 +50,7 @@ To reset all data, clear the site's `localStorage` (DevTools → Application →
 
 ## Project management
 
-- Kanban board: [link to GitHub Project]
+- Kanban board: https://github.com/users/diart77/projects/1
 - Every change was merged into `main` through a pull request reviewed and approved by the project lead.
 
 ## Credits
