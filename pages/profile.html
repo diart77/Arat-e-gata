@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile | Arat e Gata</title>
+  <meta name="description" content="Your reservations, join requests, games and account details on Arat e Gata.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="../index.html"><img src="../assets/img/logo.svg" alt="Arat e Gata, home page" width="182" height="42"></a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">☰</button>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pages/businesses.html">Businesses</a></li>
+          <li><a href="../pages/fields.html">Fields</a></li>
+          <li><a href="../pages/reservations.html">Reservations</a></li>
+        </ul>
+        <div class="nav-user" id="nav-user"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container profile-head" id="profile-head"></div>
+    </section>
+
+    <div class="container section profile-sections">
+      <section aria-labelledby="stats-title">
+        <h2 class="visually-hidden" id="stats-title">My numbers</h2>
+        <dl class="stats" id="stats"></dl>
+      </section>
+
+      <section class="requests-section" id="requests" aria-labelledby="requests-title">
+        <div class="section-head">
+          <h2 id="requests-title">Join requests for my games</h2>
+          <div class="field">
+            <label for="request-filter">Show</label>
+            <select id="request-filter">
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <div class="my-games" id="my-games"></div>
+      </section>
+
+      <section aria-labelledby="joined-title">
+        <h2 id="joined-title">Games I joined</h2>
+        <div class="card-grid" id="joined-games"></div>
+      </section>
+
+      <section aria-labelledby="reservations-title">
+        <h2 id="reservations-title">My reservations</h2>
+        <div class="tabs" role="tablist" aria-label="My reservations" id="profile-tabs">
+          <button type="button" role="tab" id="tab-upcoming" aria-controls="panel-upcoming" aria-selected="true">Upcoming</button>
+          <button type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+        </div>
+        <div role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming">
+          <div class="card-grid" id="upcoming-list"></div>
+        </div>
+        <div role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
+          <div class="field history-filter">
+            <label for="history-status">Status</label>
+            <select id="history-status">
+              <option value="">All</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="pending">Pending (never confirmed)</option>
+            </select>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Reservation history">
+            <table>
+              <thead>
+                <tr><th scope="col">Date</th><th scope="col">Business</th><th scope="col">Field</th><th scope="col">Time</th><th scope="col">Price</th><th scope="col">Status</th><th scope="col">Review</th></tr>
+              </thead>
+              <tbody id="history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="account-title">
+        <h2 id="account-title">Account details</h2>
+        <div class="account-forms">
+          <form class="panel form-stack" id="account-form" novalidate>
+            <h3>My details</h3>
+            <div class="field">
+              <label for="account-name">Name</label>
+              <input type="text" id="account-name" autocomplete="name" maxlength="60">
+            </div>
+            <div class="field">
+              <label for="account-phone">Phone</label>
+              <input type="tel" id="account-phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="account-email">Email</label>
+              <input type="email" id="account-email" autocomplete="email">
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </form>
+          <form class="panel form-stack" id="password-form" novalidate>
+            <h3>Change password</h3>
+            <div class="field">
+              <label for="current-password">Current password</label>
+              <input type="password" id="current-password" autocomplete="current-password">
+            </div>
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input type="password" id="new-password" autocomplete="new-password">
+              <div class="password-meter" aria-live="polite">
+                <span class="meter-track"><span class="meter-bar"></span></span>
+                <span class="meter-label"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm new password</label>
+              <input type="password" id="confirm-password" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn btn-outline">Change password</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <section>
+          <img src="../assets/img/logo.svg" alt="Arat e Gata" width="182" height="42" loading="lazy">
+          <p>The easiest way to find a football field in Kosovo, book it and fill your team.</p>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <address>
+            <span>Rr. Nëna Terezë 10, 10000 Prishtina</span>
+            <span><a href="tel:+38344000111">044 000 111</a></span>
+            <span><a href="mailto:hello@arategata.example">hello@arategata.example</a></span>
+          </address>
+        </section>
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="../pages/businesses.html">Businesses</a></li>
+            <li><a href="../pages/fields.html">Fields</a></li>
+            <li><a href="../pages/reservations.html">Reservations</a></li>
+            <li><a href="../pages/login.html">Log in / Sign up</a></li>
+            <li><a href="../pages/login.html?tab=signup&amp;role=business">List your business</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">© <span id="footer-year"></span> Arat e Gata</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/profile.js"></script>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+</body>
+</html>

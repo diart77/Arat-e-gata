@@ -1,0 +1,58 @@
+/* Player profile page only */
+
+.profile-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.profile-head > div { min-width: 0; }
+.profile-head h1 { overflow-wrap: anywhere; }
+.profile-head .avatar { width: 88px; height: 88px; background: var(--color-lime); color: var(--color-dark); font-family: var(--font-heading); font-size: 2.25rem; }
+
+.profile-sections { display: grid; gap: var(--space-8); padding-top: var(--space-4); }
+.profile-sections > section { min-width: 0; }
+.profile-sections h2 { margin-bottom: var(--space-3); }
+.section-head h2 { margin-bottom: 0; }
+.section-head .field { flex-direction: row; align-items: center; }
+
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--color-border); border-radius: var(--radius); background: #FFFFFF; }
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: var(--space-2); }
+.stats dt { color: var(--color-muted); font-size: 0.875rem; }
+.stats dd { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
+
+/* ---------- Join requests ---------- */
+
+.requests-section.has-pending { padding: var(--space-3) var(--space-2); border: 2px solid var(--color-pitch); border-radius: var(--radius); background: #FFFFFF; }
+.my-games { display: grid; gap: var(--space-3); }
+.my-game { display: grid; gap: var(--space-2); }
+.my-game:focus { outline: none; }
+.my-game h4 { font-size: 1rem; }
+.my-game-head { display: grid; gap: var(--space-2); }
+
+.request { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding-block: 14px; border-top: 1px solid var(--color-border); }
+.request-text { min-width: 0; overflow-wrap: anywhere; }
+.request .button-row { grid-column: 1 / -1; }
+.approved-list { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: 6px; }
+.approved-list li { display: flex; align-items: center; gap: var(--space-1); padding: 4px 4px 4px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-background); font-size: 0.9375rem; }
+
+.spots-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.spots-form .field { flex: 1 1 100%; }
+.spots-form input { max-width: 110px; min-height: 40px; }
+
+/* ---------- Reservations ---------- */
+
+.reservation-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-1); }
+.reservation-code { font-weight: 700; }
+.reservation-card h3 { font-size: 1.375rem; }
+.reservation-card .btn { align-self: flex-start; margin-top: auto; }
+.profile-sections [role="tabpanel"] { padding-top: var(--space-3); }
+.history-filter { max-width: 280px; margin-bottom: var(--space-2); }
+
+@media (min-width: 768px) {
+  .requests-section.has-pending { padding: var(--space-3); }
+  .my-game-head { grid-template-columns: 1fr 240px; align-items: center; }
+  .request { grid-template-columns: 40px 1fr auto; align-items: center; }
+  .request .button-row { grid-column: auto; }
+  .spots-form .field { flex: 0 1 auto; }
+}
+@media (min-width: 1024px) {
+  .stats { grid-template-columns: repeat(5, 1fr); }
+  .stats div + div { border-left: 1px solid var(--color-border); }
+  .stats div { padding: 20px; }
+}
