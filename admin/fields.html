@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My fields | Arat e Gata for business</title>
+  <meta name="description" content="Add, edit and remove the football fields of your business.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/admin-fields.css">
+</head>
+<body class="admin-body" data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <a class="logo-link" href="index.html"><img src="../assets/img/logo.svg" alt="Arat e Gata, dashboard" width="173" height="40"></a>
+    <nav aria-label="Business">
+      <ul>
+        <li><a href="index.html"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+        <li><a href="fields.html" aria-current="page"><i data-lucide="goal"></i> My Fields</a></li>
+        <li><a href="reservations.html"><i data-lucide="calendar-check"></i> Reservations</a></li>
+        <li><a href="schedule.html"><i data-lucide="clock"></i> Hours &amp; Prices</a></li>
+        <li><a href="profile.html"><i data-lucide="store"></i> Business Profile</a></li>
+        <li class="sidebar-divider" role="separator"></li>
+        <li><a href="../pages/businesses.html" id="public-link">← View public page</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+  <header class="admin-topbar">
+    <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="admin-sidebar" aria-label="Menu">☰</button>
+    <p class="topbar-business" id="topbar-business"></p>
+    <p class="topbar-date" id="topbar-date"></p>
+    <button type="button" class="btn btn-outline btn-small" id="logout-button">Log out</button>
+  </header>
+
+  <main class="admin-main" id="main">
+    <div class="admin-head">
+      <div>
+        <h1>My fields</h1>
+        <p class="text-muted" id="field-count"></p>
+      </div>
+      <button type="button" class="btn btn-primary" id="add-button">Add field</button>
+    </div>
+
+    <div class="table-wrapper" id="fields-wrapper" tabindex="0" role="region" aria-label="My fields">
+      <table>
+        <thead>
+          <tr><th scope="col">Photo</th><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Setting</th><th scope="col">Day / evening / weekend</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+        </thead>
+        <tbody id="fields-body"></tbody>
+      </table>
+    </div>
+    <p class="empty-state" id="fields-empty" hidden>You have no fields yet. Add the first one so players can book it.</p>
+
+    <section class="admin-section" id="form-section" hidden>
+      <form class="panel" id="field-form" novalidate>
+        <h2 id="form-title">Add field</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="field-name">Name</label>
+            <input type="text" id="field-name" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="field-type">Type</label>
+            <select id="field-type">
+              <option>5v5</option>
+              <option>7v7</option>
+              <option>11v11</option>
+            </select>
+          </div>
+          <fieldset class="field-wide">
+            <legend class="field-label">Setting</legend>
+            <div class="radio-row">
+              <label class="check"><input type="radio" name="setting" value="outdoor" checked> Outdoor</label>
+              <label class="check"><input type="radio" name="setting" value="indoor"> Indoor</label>
+            </div>
+          </fieldset>
+          <div class="price-inputs field-wide">
+            <div class="field">
+              <label for="price-day">Day price (€/hour)</label>
+              <input type="number" id="price-day" min="1" step="0.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="price-evening">Evening price (€/hour)</label>
+              <input type="number" id="price-evening" min="1" step="0.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="price-weekend">Weekend price (€/hour)</label>
+              <input type="number" id="price-weekend" min="1" step="0.5" inputmode="decimal">
+            </div>
+          </div>
+          <p class="price-warning field-wide" id="price-warning" role="status" hidden></p>
+          <div class="field">
+            <label for="photo-url">Photo URL</label>
+            <input type="url" id="photo-url" placeholder="https://…">
+          </div>
+          <div class="field">
+            <label for="photo-file">Or upload a photo</label>
+            <input type="file" id="photo-file" accept="image/*">
+          </div>
+          <img class="photo-preview" id="photo-preview" src="../assets/img/default-pitch.svg" alt="Preview of the field photo" width="320" height="200">
+          <label class="check field-wide" for="field-active"><input type="checkbox" id="field-active" checked> Active (players can see and book this field)</label>
+        </div>
+        <div class="button-row form-buttons">
+          <button type="submit" class="btn btn-primary" id="save-button">Add field</button>
+          <button type="button" class="btn btn-outline" id="cancel-button">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-fields.js"></script>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+</body>
+</html>
