@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arat e Gata | Find and book your football field in Kosovo</title>
+  <meta name="description" content="Find football fields across Kosovo, book your hour in seconds and join games that still need players.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="home" data-root="">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="index.html"><img src="assets/img/logo.svg" alt="Arat e Gata, home page" width="182" height="42"></a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">☰</button>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="pages/businesses.html">Businesses</a></li>
+          <li><a href="pages/fields.html">Fields</a></li>
+          <li><a href="pages/reservations.html">Reservations</a></li>
+        </ul>
+        <div class="nav-user" id="nav-user"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-video" id="hero-video" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1>Find and book your football field</h1>
+        <a class="btn btn-primary hero-button" href="pages/reservations.html">Book now</a>
+      </div>
+      <a class="scroll-indicator" href="#how" aria-label="Scroll down"><i data-lucide="chevron-down"></i></a>
+    </section>
+
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-number">01</span>
+            <i data-lucide="search"></i>
+            <h3>Search</h3>
+            <p>Compare fields by city, size, price and rating.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-number">02</span>
+            <i data-lucide="calendar-check"></i>
+            <h3>Book</h3>
+            <p>Pick a free hour and send your reservation in seconds.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-number">03</span>
+            <i data-lucide="goal"></i>
+            <h3>Play</h3>
+            <p>Bring your team, or open spots and let other players join.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="businesses-title">
+      <div class="container reveal">
+        <div class="section-head">
+          <h2 id="businesses-title">Top rated businesses</h2>
+          <a class="btn btn-outline" href="pages/businesses.html">View all businesses</a>
+        </div>
+        <div class="card-grid" id="home-businesses"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="games-title">
+      <div class="container reveal">
+        <div class="section-head">
+          <h2 id="games-title">Short of players? Join a game</h2>
+          <a class="btn btn-outline" href="pages/reservations.html?tab=join">View all games</a>
+        </div>
+        <div class="game-list" id="home-games"></div>
+      </div>
+    </section>
+
+    <section class="owner-banner" aria-labelledby="owner-title">
+      <div class="container reveal">
+        <div>
+          <h2 id="owner-title">Own a football field?</h2>
+          <p>List it for free, set your own hours and prices, and manage every reservation in one place.</p>
+        </div>
+        <a class="btn owner-button" href="pages/login.html?tab=signup&amp;role=business">List your business</a>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="reviews-title">
+      <div class="container feedback reveal">
+        <div>
+          <h2 id="reviews-title">What players say</h2>
+          <div class="slider" id="slider">
+            <blockquote class="slide" id="slide"></blockquote>
+            <div class="slider-dots" id="slider-dots"></div>
+          </div>
+        </div>
+        <dl class="counters" id="counters">
+          <div><dt>Businesses</dt><dd data-count="businesses">0</dd></div>
+          <div><dt>Fields</dt><dd data-count="fields">0</dd></div>
+          <div><dt>Reservations</dt><dd data-count="reservations">0</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <section>
+          <img src="assets/img/logo.svg" alt="Arat e Gata" width="182" height="42" loading="lazy">
+          <p>The easiest way to find a football field in Kosovo, book it and fill your team.</p>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <address>
+            <span>Rr. Nëna Terezë 10, 10000 Prishtina</span>
+            <span><a href="tel:+38344000111">044 000 111</a></span>
+            <span><a href="mailto:hello@arategata.example">hello@arategata.example</a></span>
+          </address>
+        </section>
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="pages/businesses.html">Businesses</a></li>
+            <li><a href="pages/fields.html">Fields</a></li>
+            <li><a href="pages/reservations.html">Reservations</a></li>
+            <li><a href="pages/login.html">Log in / Sign up</a></li>
+            <li><a href="pages/login.html?tab=signup&amp;role=business">List your business</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">© <span id="footer-year"></span> Arat e Gata</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+</body>
+</html>
