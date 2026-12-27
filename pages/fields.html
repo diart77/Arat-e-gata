@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fields | Arat e Gata</title>
+  <meta name="description" content="All football fields in Kosovo grouped by business: 5v5, 7v7 and 11v11, indoor and outdoor, with prices.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/fields.css">
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="../index.html"><img src="../assets/img/logo.svg" alt="Arat e Gata, home page" width="182" height="42"></a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">☰</button>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pages/businesses.html">Businesses</a></li>
+          <li><a href="../pages/fields.html" aria-current="page">Fields</a></li>
+          <li><a href="../pages/reservations.html">Reservations</a></li>
+        </ul>
+        <div class="nav-user" id="nav-user"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <h1>Fields</h1>
+        <p>Every pitch and price in one list, grouped by business.</p>
+        <div class="field header-search">
+          <label for="search">Search by field or business name</label>
+          <input type="search" id="search" placeholder="e.g. Princi Hall" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <div class="container section fields-page">
+      <button type="button" class="btn btn-outline filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+      <form class="filters panel fields-filters" id="filters">
+        <div class="field">
+          <label for="filter-city">City</label>
+          <select id="filter-city"></select>
+        </div>
+        <div class="field">
+          <label for="filter-type">Type</label>
+          <select id="filter-type"><option value="">All types</option><option>5v5</option><option>7v7</option><option>11v11</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-setting">Setting</label>
+          <select id="filter-setting">
+            <option value="">All</option>
+            <option value="indoor">Indoor</option>
+            <option value="outdoor">Outdoor</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-price">Max day price: <output id="price-value" for="filter-price"></output></label>
+          <input type="range" id="filter-price" min="10" max="100" step="1">
+        </div>
+        <button type="button" class="btn btn-outline" data-clear>Clear</button>
+      </form>
+
+      <p class="summary-line" id="summary-line" aria-live="polite"></p>
+      <nav class="chips" id="chips" aria-label="Jump to a business"></nav>
+      <div id="field-blocks"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p>No fields match your filters</p>
+        <button type="button" class="btn btn-primary" data-clear>Clear</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <section>
+          <img src="../assets/img/logo.svg" alt="Arat e Gata" width="182" height="42" loading="lazy">
+          <p>The easiest way to find a football field in Kosovo, book it and fill your team.</p>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <address>
+            <span>Rr. Nëna Terezë 10, 10000 Prishtina</span>
+            <span><a href="tel:+38344000111">044 000 111</a></span>
+            <span><a href="mailto:hello@arategata.example">hello@arategata.example</a></span>
+          </address>
+        </section>
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="../pages/businesses.html">Businesses</a></li>
+            <li><a href="../pages/fields.html">Fields</a></li>
+            <li><a href="../pages/reservations.html">Reservations</a></li>
+            <li><a href="../pages/login.html">Log in / Sign up</a></li>
+            <li><a href="../pages/login.html?tab=signup&amp;role=business">List your business</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">© <span id="footer-year"></span> Arat e Gata</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/fields.js"></script>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+</body>
+</html>
