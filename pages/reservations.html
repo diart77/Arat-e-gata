@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservations | Arat e Gata</title>
+  <meta name="description" content="Book a football field in Kosovo by the hour, or join a game that still needs players.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/reservations.css">
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="../index.html"><img src="../assets/img/logo.svg" alt="Arat e Gata, home page" width="182" height="42"></a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">☰</button>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pages/businesses.html">Businesses</a></li>
+          <li><a href="../pages/fields.html">Fields</a></li>
+          <li><a href="../pages/reservations.html" aria-current="page">Reservations</a></li>
+        </ul>
+        <div class="nav-user" id="nav-user"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <h1>Reservations</h1>
+        <p>Book your own field, or join a game that needs players.</p>
+      </div>
+    </section>
+
+    <div class="container section reservations-section">
+      <div class="tabs" role="tablist" aria-label="Reservations" id="reservation-tabs">
+        <button type="button" role="tab" id="tab-book" aria-controls="panel-book" aria-selected="true">Book a field</button>
+        <button type="button" role="tab" id="tab-join" aria-controls="panel-join" aria-selected="false" tabindex="-1">Join a game</button>
+      </div>
+
+      <section role="tabpanel" id="panel-book" aria-labelledby="tab-book">
+        <div class="empty-state" id="book-gate" hidden>
+          <h2 id="gate-title">Log in to book a field</h2>
+          <p id="gate-text">You need a player account. Your chosen field stays selected.</p>
+          <a class="btn btn-primary" id="gate-link" href="login.html">Log in</a>
+        </div>
+
+        <div id="book-area" hidden>
+          <ol class="steps-bar" id="steps-bar">
+            <li>Field</li>
+            <li>Date &amp; time</li>
+            <li>Details</li>
+            <li>Confirm</li>
+          </ol>
+
+          <form class="book-layout" id="book-form" novalidate>
+            <div class="book-steps">
+              <section class="panel" aria-labelledby="step-field">
+                <h2 id="step-field">Choose a field</h2>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="book-business">Business</label>
+                    <select id="book-business"></select>
+                  </div>
+                  <div class="field">
+                    <label for="book-field">Field</label>
+                    <select id="book-field"></select>
+                  </div>
+                </div>
+                <div class="field-preview" id="field-preview" hidden></div>
+              </section>
+
+              <section class="panel" aria-labelledby="step-time">
+                <h2 id="step-time">Date &amp; time</h2>
+                <div class="field date-field">
+                  <label for="book-date">Date</label>
+                  <input type="date" id="book-date">
+                </div>
+                <div class="field" id="hour-field" role="group" aria-labelledby="hour-label">
+                  <span class="field-label" id="hour-label">Start time</span>
+                  <div class="hour-grid" id="hour-grid" tabindex="-1"></div>
+                  <p class="field-hint" id="hour-hint"></p>
+                </div>
+                <fieldset class="duration" id="duration">
+                  <legend class="field-label">Duration</legend>
+                  <label><input type="radio" name="duration" value="1" checked> <span>1 h</span></label>
+                  <label><input type="radio" name="duration" value="1.5"> <span>1.5 h</span></label>
+                  <label><input type="radio" name="duration" value="2"> <span>2 h</span></label>
+                </fieldset>
+              </section>
+
+              <section class="panel" aria-labelledby="step-details">
+                <h2 id="step-details">Your details</h2>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="book-name">Name</label>
+                    <input type="text" id="book-name" autocomplete="name" maxlength="60">
+                  </div>
+                  <div class="field">
+                    <label for="book-phone">Phone</label>
+                    <input type="tel" id="book-phone" autocomplete="tel" placeholder="04x xxx xxx">
+                  </div>
+                  <div class="field">
+                    <label for="book-players">Number of players</label>
+                    <input type="number" id="book-players" inputmode="numeric">
+                    <p class="field-hint" id="players-hint"></p>
+                  </div>
+                  <div class="field field-wide">
+                    <label for="book-note">Note for the business (optional)</label>
+                    <textarea id="book-note" maxlength="200"></textarea>
+                    <span class="field-counter" id="note-counter"></span>
+                  </div>
+                </div>
+                <label class="switch" for="open-toggle"><input type="checkbox" id="open-toggle"> Let other players join</label>
+                <div class="open-options slide-in" id="open-options" hidden>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="open-spots">Spots open</label>
+                      <input type="number" id="open-spots" min="1" value="2" inputmode="numeric">
+                      <p class="field-hint" id="spots-hint"></p>
+                    </div>
+                    <div class="field">
+                      <label for="open-level">Level</label>
+                      <select id="open-level">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                      </select>
+                    </div>
+                    <div class="field field-wide">
+                      <label for="open-note">Short note for joiners (optional)</label>
+                      <input type="text" id="open-note" maxlength="150" placeholder="e.g. Need a goalkeeper">
+                      <span class="field-counter" id="open-note-counter"></span>
+                    </div>
+                  </div>
+                  <p class="field-hint">You decide who joins. Requests appear in your Profile for approval.</p>
+                </div>
+              </section>
+            </div>
+
+            <aside class="summary section-dark" aria-labelledby="summary-title">
+              <h2 id="summary-title">Summary</h2>
+              <dl id="summary-list"></dl>
+              <p class="summary-total"><span>Total</span> <strong id="summary-total">€0.00</strong></p>
+              <button type="submit" class="btn btn-primary btn-full" id="confirm-button" aria-disabled="true">Confirm reservation</button>
+              <p class="text-small text-muted" id="summary-missing" aria-live="polite"></p>
+            </aside>
+          </form>
+
+          <div class="panel success-card" id="success-card" tabindex="-1" hidden></div>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-join" aria-labelledby="tab-join" hidden>
+        <h2 class="visually-hidden">Games looking for players</h2>
+        <button type="button" class="btn btn-outline filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+        <form class="filters panel join-filters" id="filters">
+          <div class="field">
+            <label for="join-city">City</label>
+            <select id="join-city"></select>
+          </div>
+          <div class="field">
+            <label for="join-when">Date</label>
+            <select id="join-when">
+              <option value="">Any date</option>
+              <option value="today">Today</option>
+              <option value="tomorrow">Tomorrow</option>
+              <option value="week">This week</option>
+              <option value="pick">Pick a date</option>
+            </select>
+          </div>
+          <div class="field" id="join-date-field" hidden>
+            <label for="join-date">Game date</label>
+            <input type="date" id="join-date">
+          </div>
+          <div class="field">
+            <label for="join-type">Type</label>
+            <select id="join-type"><option value="">All types</option><option>5v5</option><option>7v7</option><option>11v11</option></select>
+          </div>
+          <div class="field">
+            <label for="join-level">Level</label>
+            <select id="join-level">
+              <option value="">All levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+          <label class="check" for="join-free"><input type="checkbox" id="join-free" checked> Only with free spots</label>
+        </form>
+
+        <div class="toolbar">
+          <p id="game-count" aria-live="polite"></p>
+          <div class="field">
+            <label for="join-sort">Sort by</label>
+            <select id="join-sort">
+              <option value="soonest">Soonest</option>
+              <option value="spots">Most spots left</option>
+              <option value="price">Price per player</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-grid" id="game-grid"></div>
+        <div class="empty-state" id="game-empty" hidden>
+          <p>No games match your filters</p>
+          <button type="button" class="btn btn-primary" id="open-own-game">Book a field and open it</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <section>
+          <img src="../assets/img/logo.svg" alt="Arat e Gata" width="182" height="42" loading="lazy">
+          <p>The easiest way to find a football field in Kosovo, book it and fill your team.</p>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <address>
+            <span>Rr. Nëna Terezë 10, 10000 Prishtina</span>
+            <span><a href="tel:+38344000111">044 000 111</a></span>
+            <span><a href="mailto:hello@arategata.example">hello@arategata.example</a></span>
+          </address>
+        </section>
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="../pages/businesses.html">Businesses</a></li>
+            <li><a href="../pages/fields.html">Fields</a></li>
+            <li><a href="../pages/reservations.html">Reservations</a></li>
+            <li><a href="../pages/login.html">Log in / Sign up</a></li>
+            <li><a href="../pages/login.html?tab=signup&amp;role=business">List your business</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">© <span id="footer-year"></span> Arat e Gata</p>
+    </div>
+  </footer>
+
+  <dialog class="dialog dialog-small" id="join-dialog" aria-labelledby="join-title">
+    <form class="dialog-content" id="join-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="join-title">Request to join</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="panel" id="join-summary"></div>
+      <div class="field">
+        <label for="join-position">Position</label>
+        <select id="join-position">
+          <option value="">Choose a position</option>
+          <option value="goalkeeper">Goalkeeper</option>
+          <option value="defender">Defender</option>
+          <option value="midfielder">Midfielder</option>
+          <option value="forward">Forward</option>
+          <option value="any">Any</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="join-message">Message to the organizer (optional)</label>
+        <textarea id="join-message" maxlength="150"></textarea>
+        <span class="field-counter" id="join-counter"></span>
+      </div>
+      <button type="submit" class="btn btn-primary">Send request</button>
+    </form>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/reservations.js"></script>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+</body>
+</html>
