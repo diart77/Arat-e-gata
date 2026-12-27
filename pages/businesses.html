@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Businesses | Arat e Gata</title>
+  <meta name="description" content="Browse football businesses in Kosovo. Compare ratings, prices, fields and opening hours.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/businesses.css">
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="../index.html"><img src="../assets/img/logo.svg" alt="Arat e Gata, home page" width="182" height="42"></a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">☰</button>
+      <nav class="site-menu" id="site-menu" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pages/businesses.html" aria-current="page">Businesses</a></li>
+          <li><a href="../pages/fields.html">Fields</a></li>
+          <li><a href="../pages/reservations.html">Reservations</a></li>
+        </ul>
+        <div class="nav-user" id="nav-user"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <h1>Businesses</h1>
+        <p>Compare venues across Kosovo and find your next home pitch.</p>
+        <div class="field header-search">
+          <label for="search">Search by business name</label>
+          <input type="search" id="search" placeholder="e.g. Princi" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <div class="container section businesses-layout">
+      <aside aria-label="Filters">
+        <button type="button" class="btn btn-outline filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+        <form class="filters panel" id="filters">
+          <div class="field">
+            <label for="filter-city">City</label>
+            <select id="filter-city"></select>
+          </div>
+          <div class="field">
+            <label for="filter-rating">Minimum rating</label>
+            <select id="filter-rating">
+              <option value="0">Any</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+              <option value="4.5">4.5+</option>
+            </select>
+          </div>
+          <fieldset>
+            <legend class="field-label">Field types</legend>
+            <label class="check"><input type="checkbox" name="type" value="5v5"> 5v5</label>
+            <label class="check"><input type="checkbox" name="type" value="7v7"> 7v7</label>
+            <label class="check"><input type="checkbox" name="type" value="11v11"> 11v11</label>
+          </fieldset>
+          <fieldset>
+            <legend class="field-label">Setting</legend>
+            <label class="check"><input type="checkbox" name="setting" value="indoor"> Indoor</label>
+            <label class="check"><input type="checkbox" name="setting" value="outdoor"> Outdoor</label>
+          </fieldset>
+          <button type="button" class="btn btn-outline btn-small" data-clear>Clear filters</button>
+        </form>
+      </aside>
+
+      <section aria-label="Results">
+        <div class="toolbar">
+          <p id="result-count" aria-live="polite"></p>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+              <option value="rating">Rating</option>
+              <option value="price">Lowest price</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+        <h2 class="visually-hidden">All businesses</h2>
+        <div class="card-grid" id="business-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p>No businesses match your filters</p>
+          <button type="button" class="btn btn-primary" data-clear>Clear filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <section>
+          <img src="../assets/img/logo.svg" alt="Arat e Gata" width="182" height="42" loading="lazy">
+          <p>The easiest way to find a football field in Kosovo, book it and fill your team.</p>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <address>
+            <span>Rr. Nëna Terezë 10, 10000 Prishtina</span>
+            <span><a href="tel:+38344000111">044 000 111</a></span>
+            <span><a href="mailto:hello@arategata.example">hello@arategata.example</a></span>
+          </address>
+        </section>
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="../pages/businesses.html">Businesses</a></li>
+            <li><a href="../pages/fields.html">Fields</a></li>
+            <li><a href="../pages/reservations.html">Reservations</a></li>
+            <li><a href="../pages/login.html">Log in / Sign up</a></li>
+            <li><a href="../pages/login.html?tab=signup&amp;role=business">List your business</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">© <span id="footer-year"></span> Arat e Gata</p>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="details-dialog" aria-labelledby="details-title">
+    <div class="dialog-content" id="details-content"></div>
+  </dialog>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/businesses.js"></script>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+</body>
+</html>
