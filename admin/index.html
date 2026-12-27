@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Arat e Gata for business</title>
+  <meta name="description" content="Today's reservations, revenue and activity of your football business.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body class="admin-body" data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <a class="logo-link" href="index.html"><img src="../assets/img/logo.svg" alt="Arat e Gata, dashboard" width="173" height="40"></a>
+    <nav aria-label="Business">
+      <ul>
+        <li><a href="index.html" aria-current="page"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+        <li><a href="fields.html"><i data-lucide="goal"></i> My Fields</a></li>
+        <li><a href="reservations.html"><i data-lucide="calendar-check"></i> Reservations</a></li>
+        <li><a href="schedule.html"><i data-lucide="clock"></i> Hours &amp; Prices</a></li>
+        <li><a href="profile.html"><i data-lucide="store"></i> Business Profile</a></li>
+        <li class="sidebar-divider" role="separator"></li>
+        <li><a href="../pages/businesses.html" id="public-link">← View public page</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+  <header class="admin-topbar">
+    <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="admin-sidebar" aria-label="Menu">☰</button>
+    <p class="topbar-business" id="topbar-business"></p>
+    <p class="topbar-date" id="topbar-date"></p>
+    <button type="button" class="btn btn-outline btn-small" id="logout-button">Log out</button>
+  </header>
+
+  <main class="admin-main" id="main">
+    <div class="admin-head">
+      <div>
+        <h1 id="greeting">Dashboard</h1>
+        <p class="text-muted" id="today-text"></p>
+      </div>
+      <div class="button-row">
+        <a class="btn btn-primary btn-small" href="fields.html?add=1">Add field</a>
+        <a class="btn btn-outline btn-small" href="reservations.html">View reservations</a>
+        <a class="btn btn-outline btn-small" href="schedule.html">Edit hours</a>
+      </div>
+    </div>
+
+    <dl class="stat-cards" id="stat-cards"></dl>
+
+    <section class="admin-section" aria-labelledby="today-title">
+      <h2 id="today-title">Today's reservations</h2>
+      <div class="table-wrapper" id="today-wrapper" tabindex="0" role="region" aria-label="Today's reservations">
+        <table>
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Field</th><th scope="col">Customer</th><th scope="col">Phone</th><th scope="col">Players</th><th scope="col">Price</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+          </thead>
+          <tbody id="today-body"></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="today-empty" hidden>No reservations today</p>
+    </section>
+
+    <section class="admin-section" aria-labelledby="chart-title">
+      <h2 id="chart-title">Reservations in the last 7 days</h2>
+      <div class="panel">
+        <ul class="chart" id="chart"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+</body>
+</html>

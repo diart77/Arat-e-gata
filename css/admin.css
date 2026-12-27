@@ -1,0 +1,79 @@
+/* Layout shared by the 5 admin pages (SPEC.md 0.5). */
+
+.admin-body { display: block; }
+.admin-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 120;
+  width: 240px;
+  padding: var(--space-3) var(--space-2);
+  background: var(--color-dark);
+  color: #FFFFFF;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.25s, visibility 0.25s;
+}
+.admin-sidebar.is-open { transform: none; visibility: visible; }
+.admin-sidebar .logo-link { display: block; margin: 0 var(--space-1) var(--space-4); }
+.admin-sidebar li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #D5DED7;
+  font-weight: 500;
+  text-decoration: none;
+}
+.admin-sidebar li a:hover { background: var(--color-dark-soft); color: #FFFFFF; }
+.admin-sidebar li a[aria-current="page"] { background: var(--color-lime); color: var(--color-dark); font-weight: 600; }
+.admin-sidebar svg { width: 20px; height: 20px; flex-shrink: 0; }
+.sidebar-divider { margin: var(--space-2) 0; border-top: 1px solid #33453A; }
+
+.sidebar-overlay { position: fixed; inset: 0; z-index: 110; background: rgba(14, 26, 18, 0.65); }
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--header-height);
+  padding: 10px var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  background: #FFFFFF;
+}
+.admin-topbar .menu-button { color: var(--color-dark); }
+.topbar-business { flex: 1; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-date { display: none; color: var(--color-muted); }
+
+.admin-main { max-width: 1280px; padding: var(--space-3) var(--space-2) var(--space-8); }
+.admin-main h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+.admin-main h2 { font-size: 1.625rem; }
+.admin-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+.admin-section { margin-top: var(--space-4); }
+.admin-section > h2, .admin-section > .admin-head { margin-bottom: var(--space-2); }
+.panel > h2 { margin-bottom: var(--space-2); }
+.table-actions { display: flex; gap: 6px; }
+
+@media (min-width: 768px) {
+  .topbar-date { display: block; }
+  .admin-main { padding: var(--space-4); }
+}
+
+@media (min-width: 1024px) {
+  .admin-sidebar { transform: none; visibility: visible; }
+  .sidebar-overlay { display: none; }
+  .admin-topbar { margin-left: 240px; padding-inline: var(--space-4); }
+  .admin-topbar .menu-button { display: none; }
+  .admin-main { margin-left: 240px; }
+}
+
+/* The admin ☰ button stays visible on tablets, unlike the public one */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .admin-topbar .menu-button { display: grid; }
+}
