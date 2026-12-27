@@ -10,9 +10,9 @@ Group project for **Programimi në Ueb nga Ana e Klientit** (Client-Side Web Pro
 | Member | Role | Parts |
 |---|---|---|
 | Diart Nika | Project lead | Project base, Home, Businesses, React version, PR reviews |
-| Jon | Developer | Log in / Sign up, Fields, Reservations |
+| Gent | Developer | Log in / Sign up, Fields, Reservations |
 | Rinor | Developer | Admin layout + Dashboard, Admin My Fields, Profile |
-| Gent | Developer | Admin Reservations, Admin Hours & Prices, Admin Business Profile |
+| Jon | Developer | Admin Reservations, Admin Hours & Prices, Admin Business Profile |
 
 ## Tech
 
