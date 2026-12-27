@@ -1,0 +1,51 @@
+/* Log in / Sign up page only */
+
+.login-layout { display: grid; min-height: calc(100vh - var(--header-height)); grid-template-rows: auto 1fr; }
+
+.login-image {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  background:
+    linear-gradient(180deg, rgba(14, 26, 18, 0.35), rgba(14, 26, 18, 0.92)),
+    url("../assets/img/login.jpg") center / cover no-repeat;
+  color: #FFFFFF;
+}
+.login-image ul { display: none; gap: 14px; font-size: 1.125rem; }
+.login-image li { display: flex; align-items: center; gap: 12px; }
+.login-image svg { color: var(--color-lime); }
+
+.login-side { display: grid; place-items: start center; padding: var(--space-4) var(--space-2) var(--space-8); }
+.login-card { display: grid; gap: var(--space-3); width: 100%; max-width: 480px; }
+.login-card .tabs [role="tab"] { flex: 1; }
+
+.role-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+.role-toggle legend { margin-bottom: 6px; }
+.role-toggle label { position: relative; cursor: pointer; }
+.role-toggle input { position: absolute; opacity: 0; }
+.role-toggle span {
+  display: block;
+  padding: 12px;
+  border: 1px solid var(--color-field-border);
+  border-radius: 8px;
+  background: #FFFFFF;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+.role-toggle label:hover span { border-color: var(--color-pitch); }
+.role-toggle input:checked + span { border-color: var(--color-dark); background: var(--color-dark); color: #FFFFFF; }
+.role-toggle input:focus-visible + span { outline: 3px solid var(--color-pitch); outline-offset: 2px; }
+
+@media (min-width: 768px) {
+  .login-image { padding: var(--space-6) var(--space-4); }
+  .login-image ul { display: grid; }
+}
+@media (min-width: 1024px) {
+  .login-layout { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+  .login-image { padding: var(--space-8) var(--space-6); }
+  .login-image h2 { font-size: 4rem; }
+  .login-side { place-items: center; padding-block: var(--space-6); }
+}
